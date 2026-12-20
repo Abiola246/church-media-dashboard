@@ -1,5 +1,6 @@
-﻿export const services=['Sunday Service','Wednesday Bible Study']
-export const rows=`0|Setup|2|desk|Confirm the main livestream workstation with the media lead if set for Wednesday. Sign in with the authorized main Windows account. Ask privately for access.|Correct workstation and account
+﻿export const services = ["Sunday Service", "Wednesday Bible Study"];
+export const rows =
+  `0|Setup|2|desk|Confirm the main livestream workstation with the media lead if set for Wednesday. Sign in with the authorized main Windows account. Ask privately for access.|Correct workstation and account
 0|Setup|2|apps|Open ProPresenter 7 → OBS Studio → EasyWorship 7.|All three open in order
 0|Setup|2|screen|Check movement in OBS, the correct slide on the stage LED and stage view on the booth TV.|Local picture only|black
 0|Setup|2|sound|Have someone speak into a service microphone.|Room sound and OBS meter movement|no sound
@@ -31,8 +32,14 @@ export const rows=`0|Setup|2|desk|Confirm the main livestream workstation with t
 0|Closeout|12|stop|Select Stop Streaming in OBS. Check YouTube, Facebook and Instagram individually. Ask channel operator to end any remaining live output.|All ended
 0|Closeout|12|replay|Open intended replay. Check title and sound.|Correct replay|accidental
 1|Closeout|12|leave|If hosting and finished, choose End Meeting for All. If another host continues, arrange handoff before leaving.|Camera and microphone no longer transmitting
-2|Closeout|12|log|Record issues and follow-up below. Leave shared equipment as requested by the lead.|Handoff complete`.split('\n').map(r=>{const [tag,group,page,id,step,result,help='']=r.split('|');return {tag:+tag,group,page,id,step,result,help}})
-export const faults=`room|8|No sound in sanctuary|Check audio plugs in the usher’s room and choir’s room.|Confirm mixer main level is up. Ask sound operator to test one microphone.|Listen from the seating area.
+2|Closeout|12|log|Record issues and follow-up below. Leave shared equipment as requested by the lead.|Handoff complete`
+    .split("\n")
+    .map((r) => {
+      const [tag, group, page, id, step, result, help = ""] = r.split("|");
+      return { tag: +tag, group, page, id, step, result, help };
+    });
+export const faults =
+  `room|8|No sound in sanctuary|Check audio plugs in the usher’s room and choir’s room.|Confirm mixer main level is up. Ask sound operator to test one microphone.|Listen from the seating area.
 feedback|8|Feedback · sharp squeal|Move microphone away from speaker and point away from its face.|Ask mixer operator to lower that microphone’s level.|Retest at speaking volume.
 stream|8|No sound on stream · room works|Check MIC 1 and MIC 2 ON at camera console. Check both ends of red cable to mixer and main volume.|Have someone speak and watch OBS meter. Leave saved audio settings unchanged.|Listen to public feed with headphones.
 send|8|Zoom no sound from room|Left PC → join computer audio and unmute. Select Scarlett 2i2 4th Gen and Noise removal (default).|Run microphone test.|Ask remote participant to confirm.
@@ -49,6 +56,42 @@ offline|4|Preview works but viewers see nothing|Check OBS streaming and Restream
 stopped|9|Stopped broadcast|Check one versus all. For one check its Restream entry.|If entire stream cannot resume coordinate PC restart, create replacement event and link and repeat pages 2–4.|Verify viewer feed and give verified new link to team.
 pc|9|Frozen PC or glitches|Try simpler symptom checks first.|Coordinate normal restart. Only if completely unresponsive hold power button for forced shutdown. Unsaved work may be lost.|Repeat correct service workflow and verify viewer feed.
 early|12|Accidental footage near beginning|Alert lead and stop ongoing unwanted picture or audio.|If lead decides to start over stop stream, create replacement event and repeat Restream checks. Approval required before deleting original recording.|Confirm new link.
-late|12|Accidental footage midway or near end|Record start and end timestamps. After stream ends open recording in YouTube Studio Editor.|Preview trim or cut with lead. Save approved edit.|Verify playback and check Facebook and Instagram copies separately.`.split('\n').map(r=>{let [id,page,name,first,next,verify]=r.split('|');return {id,page,name,first,next,verify,warn:['pc','black','early','late','stopped','offline','title'].includes(id)}})
-export const photos:[number,number,string][]=[[75,6,'Both illuminated extension switches'],[76,6,'Red Scarlett 2i2 · Zoom audio'],[77,6,'Blackmagic Design switcher · handheld receiver input 5'],[83,7,'ProPresenter screen configuration'],[97,10,'OBS audio devices'],[98,10,'Blackmagic video capture properties'],[104,11,'Camera controller with joystick'],[105,11,'Camera switcher · MIC 1 and MIC 2'],[106,11,'Mixer faders · ask sound operator'],[107,11,'Sunday Windows sound output'],[51,2,'OBS preview and meters'],[57,3,'Reuse a matching service'],[58,3,'Visibility and schedule example'],[64,4,'Restream Channels and Controls'],[65,4,'YouTube event selector']]
-
+late|12|Accidental footage midway or near end|Record start and end timestamps. After stream ends open recording in YouTube Studio Editor.|Preview trim or cut with lead. Save approved edit.|Verify playback and check Facebook and Instagram copies separately.`
+    .split("\n")
+    .map((r) => {
+      let [id, page, name, first, next, verify] = r.split("|");
+      return {
+        id,
+        page,
+        name,
+        first,
+        next,
+        verify,
+        warn: [
+          "pc",
+          "black",
+          "early",
+          "late",
+          "stopped",
+          "offline",
+          "title",
+        ].includes(id),
+      };
+    });
+export const photos: [number, number, string][] = [
+  [75, 6, "Both illuminated extension switches"],
+  [76, 6, "Red Scarlett 2i2 · Zoom audio"],
+  [77, 6, "Blackmagic Design switcher · handheld receiver input 5"],
+  [83, 7, "ProPresenter screen configuration"],
+  [97, 10, "OBS audio devices"],
+  [98, 10, "Blackmagic video capture properties"],
+  [104, 11, "Camera controller with joystick"],
+  [105, 11, "Camera switcher · MIC 1 and MIC 2"],
+  [106, 11, "Mixer faders · ask sound operator"],
+  [107, 11, "Sunday Windows sound output"],
+  [51, 2, "OBS preview and meters"],
+  [57, 3, "Reuse a matching service"],
+  [58, 3, "Visibility and schedule example"],
+  [64, 4, "Restream Channels and Controls"],
+  [65, 4, "YouTube event selector"],
+];

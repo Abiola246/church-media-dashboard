@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --skipLibCheck main.tsx && vite build && node package.mjs",
+    "build": "tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --skipLibCheck main.tsx && vite build && node package.mjs && node portable.mjs",
     "preview": "vite preview",
     "test": "node test.mjs"
   },
