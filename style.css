@@ -431,3 +431,269 @@ img {
     font-size: 0;
   }
 }
+header .alert {
+  background: #b51c2a;
+  color: white;
+  border-color: #921223;
+}
+nav {
+  overflow: auto;
+}
+.toolgrid,
+.nodes {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 157px), 1fr));
+}
+.tools,
+.layout > div,
+.tools article,
+.tools form {
+  min-width: 0;
+}
+.tools select,
+.tools input:not([type="checkbox"]),
+.tools textarea {
+  width: 100%;
+  min-width: 0;
+  margin: 6px 0;
+}
+.tools select {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tools figure,
+#help figure {
+  margin: 10px 0;
+}
+.tools figure img,
+.entry > img,
+#help figure img {
+  width: 100%;
+  max-height: 330px;
+  object-fit: contain;
+  background: #0c263e;
+  border-radius: 10px;
+}
+figcaption {
+  font-size: 13px;
+  margin: 6px 0;
+}
+.tools button,
+.toolgrid button {
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+button[aria-pressed="true"],
+.tools button[aria-expanded="true"] {
+  background: #006b64;
+  color: white;
+  border-color: #007a74;
+}
+button:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+.pan {
+  max-width: 100%;
+  overflow: auto;
+  max-height: 65vh;
+  cursor: grab;
+  border-radius: 12px;
+  background: #102c45;
+}
+.pan img {
+  width: 100%;
+  max-width: none;
+  user-select: none;
+}
+.pan .point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  min-height: 0;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border-radius: 50%;
+  background: #102c45e8;
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 1px 6px #0009;
+  font-size: 13px;
+}
+.pan .point[aria-pressed="true"] {
+  background: #00746c;
+  outline: 3px solid #ffd451;
+  z-index: 1;
+}
+.nodes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 137px), 1fr));
+}
+.nodes button {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: stretch;
+  margin: 0;
+  padding: 9px;
+  font-size: 14px;
+  border: 2px solid var(--line);
+}
+.nodes img,
+.nodes span {
+  height: 86px;
+  width: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.nodes span {
+  background: #133951;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+}
+.nodes .linked {
+  border: 2px solid #00a69c;
+  box-shadow: 0 0 0 2px #00a69c30;
+}
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.Video {
+  --wire: #2682ee;
+}
+.Audio {
+  --wire: #20a453;
+}
+.Control {
+  --wire: #a261e3;
+}
+.Power {
+  --wire: #e77214;
+}
+.Network {
+  --wire: #edc317;
+}
+.tags b {
+  border-bottom: 5px solid var(--wire);
+}
+.path {
+  border-left: 5px solid var(--wire);
+  padding: 10px;
+  margin: 10px 0;
+  background: var(--bg);
+}
+.lab {
+  padding: 14px;
+  background: var(--bg);
+  margin: 14px 0;
+  border-radius: 10px;
+}
+.frame {
+  height: 190px;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-shadow: 1px 1px 3px black;
+  padding: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.tools pre,
+.entry details div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 350px;
+  overflow: auto;
+}
+.tools .entry {
+  padding: 12px;
+}
+.tools .wide {
+  text-transform: none;
+}
+.tools label {
+  display: block;
+}
+.tools details {
+  margin: 8px 0;
+}
+@media (max-width: 760px) {
+  nav button {
+    font-size: 10px;
+    letter-spacing: -0.25px;
+  }
+  header .alert {
+    font-size: 13px;
+  }
+  .mobileBrand {
+    font-size: 0;
+  }
+  .tools article {
+    padding: 10px;
+  }
+  .pan .point {
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
+  }
+}
+@media print {
+  header .alert,
+  .toolgrid {
+    display: none;
+  }
+}
+
+.strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 4px;
+  margin: 10px 0;
+}
+.strip button {
+  min-width: 78%;
+  display: block;
+  background: var(--ink);
+  color: var(--paper);
+  scroll-snap-align: center;
+  padding: 4px;
+}
+.strip img {
+  width: 100%;
+  border-radius: 8px;
+}
+.selectedpath {
+  margin: 10px 0;
+  background: var(--paper);
+  border-radius: 10px;
+}
+.selectedpath section {
+  background: none;
+  font-size: 14px;
+}
+.selectedpath small {
+  font-weight: bold;
+}
+@media (max-width: 760px) {
+  .tools select {
+    font-size: 16px;
+  }
+  .mobileBrand img {
+    width: 50px;
+  }
+}

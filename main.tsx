@@ -1,4 +1,8 @@
-﻿import React, { useState as state } from "react";
+﻿import { Tools } from "./Tools";
+import { modes, Diagnostic } from "./Booth";
+import { data, openStore, change } from "./store";
+import { LayoutGrid } from "lucide-react";
+import React, { useState as state } from "react";
 import { createRoot } from "react-dom/client";
 import {
   House,
@@ -40,6 +44,7 @@ const copy = async (t: string) => {
   }
 };
 const initial = {
+  times: {} as Record<string, string>,
   checks: {} as Record<string, boolean>,
   path: "",
   test: false,
@@ -50,6 +55,11 @@ const initial = {
   edit: -1,
 };
 function App() {
+  const [mode, modeSet] = state(0);
+  function jump(i: number) {
+    modeSet(i);
+    go(4);
+  }
   const [v, view] = state(0),
     [s, set] = state(Number(localStorage.service || 0)),
     [date, D] = state(localStorage.day || today),
@@ -74,12 +84,24 @@ function App() {
   const key = "booth:" + s + ":" + date,
     a: typeof initial = {
       ...initial,
-      ...JSON.parse(localStorage[key] || "{}"),
+      ...data[key],
     },
     c = a.checks;
   function save(x: Partial<typeof initial>) {
     try {
-      localStorage[key] = JSON.stringify({ ...a, ...x });
+      const times = { ...a.times };
+      if (x.checks) {
+        for (const id of Object.keys(times))
+          if (!x.checks[id]) delete times[id];
+        for (const id of Object.keys(x.checks))
+          if (x.checks[id] && !a.checks[id])
+            times[id] = new Date().toISOString();
+      }
+      change(
+        key,
+        { ...a, ...x, times },
+        "Session · " + Object.keys(x).join(", "),
+      );
       refresh((n) => n + 1);
     } catch {
       alert("Storage unavailable. Changes were not saved.");
@@ -91,11 +113,18 @@ function App() {
     view(i);
     window.scrollTo(0, 0);
   }
+  function guided(id: string) {
+    help();
+    F(id);
+  }
   function help(t = "") {
     Q(t);
     F("");
     (document.querySelector("#help") as HTMLDialogElement).showModal();
   }
+  React.useEffect(() => {
+    document.querySelector("#help")?.scrollTo(0, 0);
+  }, [fid]);
   const title =
     a.special.trim() ||
     "Sunday Service " +
@@ -135,7 +164,7 @@ function App() {
       <div className="line">
         <b>{services[s]}</b>
         <strong>
-          {count} / {items.length}
+          {count} / {items.length} · {Math.round((count * 100) / items.length)}%
         </strong>
       </div>
       <progress value={count} max={items.length} />
@@ -181,6 +210,7 @@ function App() {
               desk: c.desk,
               apps: c.apps,
               screen: c.screen,
+              slidesCheck: c.slidesCheck,
               sound: c.sound,
               find: true,
             },
@@ -292,6 +322,10 @@ function App() {
             {["Home", "Checklist", "Equipment", "Closeout"][i]}
           </button>
         ))}
+        <button className={v === 4 ? "active" : ""} onClick={() => jump(0)}>
+          <LayoutGrid />
+          Tools
+        </button>
         <button
           onClick={() => {
             localStorage.dark = !dark;
@@ -309,7 +343,7 @@ function App() {
             Media Booth
           </b>
           <button className="alert" onClick={() => help()}>
-            <LifeBuoy /> Emergency help
+            <LifeBuoy /> Something Isn't Working
           </button>
         </header>
         <div className="line controls">
@@ -337,7 +371,7 @@ function App() {
           />
         </div>
         <small>
-          Saved only in this browser ·{" "}
+          Saved only on this device in this browser ·{" "}
           {location.protocol === "file:"
             ? "Portable offline copy"
             : offline
@@ -353,10 +387,13 @@ function App() {
                   services[s],
                   "Equipment & settings",
                   "Closeout & handoff",
+                  modes[mode],
                 ][v]
               }
             </h1>
-            {!v ? (
+            {v === 4 ? (
+              <Tools mode={mode} jump={jump} help={guided} go={go} s={s} />
+            ) : !v ? (
               <>
                 <div className="cards">
                   {services.map((x, i) => (
@@ -379,10 +416,23 @@ function App() {
                     Resume <ArrowRight />
                   </button>
                 </article>
+                <article>
+                  <h2>Booth tools</h2>
+                  <div className="toolgrid">
+                    {modes.map((m, i) => (
+                      <button key={i} onClick={() => jump(i)}>
+                        {m}
+                      </button>
+                    ))}
+                  </div>
+                </article>
               </>
             ) : v === 2 ? (
               <>
                 <article>
+                  <button onClick={() => jump(0)}>Virtual media booth</button>
+                  <button onClick={() => jump(1)}>Equipment Map</button>
+                  <button onClick={() => jump(4)}>Inventory</button>
                   <h2>Camera signal</h2>
                   <div className="route">
                     {[
@@ -458,7 +508,7 @@ function App() {
                     <div>
                       <Monitor /> Left screen
                       <br />
-                      Lower PC
+                      Computer 1 · HP below
                       <br />
                       Zoom only
                     </div>
@@ -466,7 +516,7 @@ function App() {
                       <Monitor />
                       <Monitor /> Right pair
                       <br />
-                      Upper PC
+                      Computer 2 · Dell above
                       <br />
                       ProPresenter only
                     </div>
@@ -478,16 +528,21 @@ function App() {
                     <section key={g}>
                       <h2>
                         {g}
-                        {g === "Closeout" ? " · Suggested" : ""}
+                        {g === "Closeout" ? " · Suggested shutdown" : ""}
                       </h2>
                       {g === "Event" && event}
-                      {g === "Setup" && (
+                      {g === "Closeout" && (
+                        <button onClick={() => jump(8)}>
+                          Equipment shutdown guide
+                        </button>
+                      )}
+                      {g === "Equipment startup" && (
                         <p className="warn">
                           Update Restream first. Leave saved OBS settings
                           unchanged. Preview confirms local picture only.
                         </p>
                       )}
-                      {g === "Live verification" && (
+                      {g === "During service" && (
                         <p>
                           Use headphones on a separate device with speaker
                           muted. Check a single failed channel before
@@ -533,6 +588,15 @@ function App() {
                                         ? "Ready for team cue · "
                                         : "") + r.step}
                                   <small>{r.result}</small>
+                                  {done(r.id) && (
+                                    <small>
+                                      {a.times[r.id]
+                                        ? new Date(
+                                            a.times[r.id],
+                                          ).toLocaleString()
+                                        : "Previously checked · time unavailable"}
+                                    </small>
+                                  )}
                                 </span>
                               </label>
                               {page(r.page)}
@@ -620,14 +684,7 @@ function App() {
         {f ? (
           <>
             <h3>{f.name}</h3>
-            <ol>
-              <li>{f.first}</li>
-              <li className={f.warn ? "warn" : ""}>
-                {f.warn ? "Caution · " : ""}
-                {f.next}
-              </li>
-              <li>Verify · {f.verify}</li>
-            </ol>
+            <Diagnostic key={f.id} id={f.id} />
             {page(f.page)}
             {["camera", "tv", "missing"].includes(f.id) && page(6)}
             {f.id === "stream" && page(11)}
@@ -656,7 +713,7 @@ function App() {
                 );
               }}
             >
-              Still stuck · Log issue
+              Still Not Working · Log issue
             </button>
             <button onClick={() => F("")}>Back</button>
           </>
@@ -704,4 +761,9 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+openStore()
+  .then(() => createRoot(document.getElementById("root")!).render(<App />))
+  .catch(() => {
+    document.getElementById("root")!.textContent =
+      "Local storage unavailable. Enable IndexedDB and reopen the dashboard in a regular browser window.";
+  });

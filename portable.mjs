@@ -1,8 +1,10 @@
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+﻿import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 const read = (x) => readFileSync("dist/" + x, "utf8");
 const files = Object.fromEntries(
   readdirSync("dist")
-    .filter((x) => /^logo\.jpg$|^\d+\.png$|^handbook\.pdf$/.test(x))
+    .filter((x) =>
+      /^booth\d+\.jpg$|^logo\.jpg$|^\d+\.png$|^handbook\.pdf$/.test(x),
+    )
     .map((x) => ["/" + x, readFileSync("dist/" + x, "base64")]),
 );
 writeFileSync(

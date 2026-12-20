@@ -1,28 +1,29 @@
 ﻿export const services = ["Sunday Service", "Wednesday Bible Study"];
 export const rows =
-  `0|Setup|2|desk|Confirm the main livestream workstation with the media lead if set for Wednesday. Sign in with the authorized main Windows account. Ask privately for access.|Correct workstation and account
-0|Setup|2|apps|Open ProPresenter 7 → OBS Studio → EasyWorship 7.|All three open in order
-0|Setup|2|screen|Check movement in OBS, the correct slide on the stage LED and stage view on the booth TV.|Local picture only|black
-0|Setup|2|sound|Have someone speak into a service microphone.|Room sound and OBS meter movement|no sound
+  `0|Arrival|2|desk|Confirm the main livestream workstation with the media lead if set for Wednesday. Sign in with the authorized main Windows account. Ask privately for access.|Correct workstation and account
+0|Equipment startup|2|apps|Open ProPresenter 7 on Computer 2, then OBS Studio on Computer 1, then EasyWorship 7 on the Sunday workstation. Confirm workstation with lead.|All three open in order
+0|Camera preparation|2|screen|Check movement in OBS. When using handheld, verify camera power, wireless link and input 5 preview before airing (p. 6).|Local picture only|black
+0|ProPresenter preparation|7|slidesCheck|Check the correct slide on the stage LED and stage view on the booth TV. Verify with someone in the room.|Audience and Stage confirmed|slides
+0|Audio testing|2|sound|Have someone speak into a service microphone.|Room sound and OBS meter movement|no sound
 0|Event|2|find|Check today’s YouTube schedule for name, date and time. Avoid duplicate links.|Confirm the event path above
 0|Event|3|channel|Chrome → YouTube → Living Word profile → YouTube Studio → Create → Go Live → Schedule Stream. Review any existing listing first.|Church channel confirmed
 0|Event|3|reuse|For a new event select a previous service of the same type → Reuse Settings. Create New only for a different setup.|Matching setup
 0|Event|3|details|Update the title. Keep the usual name and description except for special occasions. Compare the regular example and confirm audience suitability.|“No, it’s not made for kids”, no 18+ restriction, live chat and replay on, Anyone allowed, slow mode off
 0|Event|3|save|Next → Visibility. Regular service Public. For tests use approved nonpublic visibility. Set correct date and 10:30 AM local Sunday time. Save and verify.|Listing matches
 0|Event|3|safe|Verify approved nonpublic visibility and check every destination for public exposure.|No public test output
-0|Destinations|4|youtube|OBS → Restream Channels → YouTube ⋯ → Edit → Event. Select today’s exact service, scroll down and Save. If missing recheck channel and schedule first.|Correct YouTube event|title
+0|YouTube verification|4|youtube|OBS → Restream Channels → YouTube ⋯ → Edit → Event. Select today’s exact service, scroll down and Save. If missing recheck channel and schedule first.|Correct YouTube event|title
 0|Destinations|4|facebook|Facebook ⋯ → Edit. Paste the matching title and date. Save.|Facebook title matches|title
 0|Destinations|4|instagram|Instagram ⋯ → Edit. Paste the matching title and date. Save.|Instagram title matches|title
 0|Destinations|4|targets|Identify channels by name and icon even if reordered. Read back title and date. Check enabled channels.|Only intended destinations enabled
-0|Destinations|4|picture|Recheck OBS preview.|Moving picture|black
-0|Destinations|4|audio|Recheck OBS audio meter.|Meter responds to speech|no sound
-0|Live verification|4|cue|On the team’s cue, select Start Streaming in OBS Controls.|Operator action recorded only|stopped
-0|Live verification|4|yt|YouTube · Check viewer output if intended, otherwise confirm excluded.|Today’s title, motion and headphone audio|stopped
-0|Live verification|4|fb|Facebook · Check viewer output if intended, otherwise confirm excluded.|Today’s title, motion and headphone audio|stopped
-0|Live verification|4|ig|Instagram · Check viewer output if intended, otherwise confirm excluded.|Today’s title, motion and headphone audio|stopped
+0|OBS preparation|4|picture|Recheck OBS preview.|Moving picture|black
+0|OBS preparation|4|audio|Recheck OBS audio meter.|Meter responds to speech|no sound
+0|Going live|4|cue|On the team’s cue, select Start Streaming in OBS Controls.|Operator action recorded only|stopped
+0|During service|4|yt|YouTube · Check viewer output if intended, otherwise confirm excluded.|Today’s title, motion and headphone audio|stopped
+0|During service|4|fb|Facebook · Check viewer output if intended, otherwise confirm excluded.|Today’s title, motion and headphone audio|stopped
+0|During service|4|ig|Instagram · Check viewer output if intended, otherwise confirm excluded.|Today’s title, motion and headphone audio|stopped
 1|Power|6|power|Check both illuminated extension-strip switches before Zoom. Check red Scarlett and Blackmagic power lights and cables. If dark check supply with booth lead.|Both powered. Leave knobs and switcher settings alone
-1|Screens|5|pair|Use upper PC on table for ProPresenter only when slides are needed.|Right pair for slides
-1|Zoom|5|join|Far left, lower computer below table. Open Zoom only → Bible Study → Start. Join computer audio, turn camera on and unmute when ready.|Meeting joined
+1|Screens|5|pair|Use Computer 2 (Dell XPS), upper PC on table for ProPresenter only when slides are needed.|Right pair for slides
+1|Zoom|5|join|Computer 1 (HP), far left, lower computer below table. Open Zoom only → Bible Study → Start. Join computer audio, turn camera on and unmute when ready.|Meeting joined
 1|Zoom|5|mic|Microphone arrow → Microphone (Scarlett 2i2 4th Gen). Microphone modes → Noise removal (default).|Correct microphone and mode|Zoom
 1|Zoom|5|speaker|Select LG FHD (Intel(R) Display Audio). Run Test speaker and microphone.|Both tests pass|Zoom
 1|Zoom|5|video|Video arrow → Blackmagic Design.|Moving picture|Zoom

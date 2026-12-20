@@ -52,6 +52,7 @@ try {
   for (const id of [
     "apps",
     "screen",
+    "slidesCheck",
     "sound",
     "safe",
     "youtube",
@@ -81,7 +82,7 @@ try {
   await click("Close image");
   await click("Light");
   await click("Checklist");
-  await click("Emergency help");
+  await click("Something Isn't Working");
   const symptoms = await p.locator("#help .wide").allTextContents();
   assert.equal(symptoms.length, 18);
   for (const symptom of symptoms) {
