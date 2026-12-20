@@ -46,8 +46,8 @@ const copy = async (t: string) => {
 const initial = {
   times: {} as Record<string, string>,
   checks: {} as Record<string, boolean>,
-  path: "",
-  test: false,
+  revision: 3,
+
   special: "",
   notes: "",
   logs: [] as string[][],
@@ -85,6 +85,9 @@ function App() {
     a: typeof initial = {
       ...initial,
       ...data[key],
+      ...(data[key]?.revision === 3
+        ? {}
+        : { checks: {}, times: {}, revision: 3 }),
     },
     c = a.checks;
   function save(x: Partial<typeof initial>) {
@@ -131,16 +134,8 @@ function App() {
       date.slice(5).replace("-", " ") +
       " " +
       date.slice(0, 4);
-  const items = rows.filter(
-    (r) =>
-      (r.tag === s || r.tag === 2) &&
-      (r.page !== "3" ||
-        (r.id === "safe"
-          ? a.test
-          : a.path === "missing" ||
-            (a.path === "correct" && r.id !== "reuse"))),
-  );
-  const done = (id: string) => !!c[id] && (id !== "find" || !!a.path),
+  const items = rows.filter((r) => r.tag === s || r.tag === 2);
+  const done = (id: string) => !!c[id],
     next = items.find((r) => !done(r.id)),
     count = items.filter((r) => done(r.id)).length;
   function resume() {
@@ -175,8 +170,8 @@ function App() {
     <article>
       <b>Sunday · 10:30 AM local</b>
       <small>
-        For corrections, open the existing event and skip reuse. Changing path
-        clears event and later checks.
+        YouTube only · Suggested title for comparison. Always confirm the
+        scheduled listing. Editing the title clears checks.
       </small>
       <input
         placeholder="Special-service title override"
@@ -188,42 +183,10 @@ function App() {
         {title}
         <button onClick={() => copy(title)}>Copy</button>
       </div>
-      <label>
-        <input
-          type="checkbox"
-          checked={a.test}
-          onChange={() => save({ test: !a.test, checks: {} })}
-        />
-        Test session
-      </label>
       <p className="warn">
-        Tests require approved nonpublic visibility. Verify no destination
-        broadcasts publicly. Changing title or test mode clears manual checks.
+        Missing or incorrect event? Pause and ask the media lead. Leave account
+        settings and stream key alone.
       </p>
-      <select
-        aria-label="Event path"
-        value={a.path}
-        onChange={(e) =>
-          save({
-            path: e.target.value,
-            checks: {
-              desk: c.desk,
-              apps: c.apps,
-              screen: c.screen,
-              slidesCheck: c.slidesCheck,
-              sound: c.sound,
-              find: true,
-            },
-          })
-        }
-      >
-        <option value="" disabled>
-          Choose event path
-        </option>
-        <option value="existing">Existing · verified correct</option>
-        <option value="missing">Missing · new event</option>
-        <option value="correct">Existing · needs correction</option>
-      </select>
     </article>
   );
   const log = (
@@ -371,7 +334,7 @@ function App() {
           />
         </div>
         <small>
-          Saved only on this device in this browser ·{" "}
+          Handbook Rev 3 · Saved only on this device in this browser ·{" "}
           {location.protocol === "file:"
             ? "Portable offline copy"
             : offline
@@ -446,40 +409,25 @@ function App() {
                     ))}
                   </div>
                   Check power and link. Preview input 5 with switcher operator
-                  before airing. Move camera to verify motion. {page(6)}
-                  <h2>ProPresenter 7</h2>Screens → Configure Screens. Audience →
-                  stage LED. Stage → booth TV. Sunday Windows Identify order{" "}
-                  <div className="diagram displays">
-                    <div>1</div>
-                    <div>2 | 4</div>
-                    <div>3</div>
-                  </div>
-                  Displays 2 and 4 are grouped. Show a familiar slide. Confirm
-                  readability from the room and stage view at the booth. If
-                  reversed, correct with the presentation operator and retest.{" "}
-                  {page(7)}
-                  <h2>Saved OBS · comparison only</h2>48 kHz stereo. Both
-                  Desktop Audio fields and monitoring use Realtek HD Audio (Main
-                  Speaker). Mic/Auxiliary uses Microphone (Blackmagic Design).
-                  Inputs 2–4 Default. Blackmagic Design video · Resolution/FPS
-                  Type Device Default, FPS matches output, Video Format Any,
-                  Color Space and Range Default, Buffering Auto-Detect. Show
-                  differences to lead before changes. {page(10)}
-                  <h2>Sunday sound path</h2>Check both ends of the red cable
-                  between the audio mixer and camera console. Confirm MIC 1 and
-                  MIC 2 are on. Windows output example · Realtek HD Audio (Main
-                  Speaker). {page(11)}
-                  <h2>Wednesday power</h2>Before Zoom, check both illuminated
-                  switches and the Scarlett and Blackmagic power lights. If
-                  dark, check the connected supply with the booth lead. Leave
-                  controls unchanged. {page(6)}
+                  before airing. PTZ 1–3 are camera numbers, not port
+                  assignments. Check another shot is live before moving.{" "}
+                  {page(5)}
+                  <h2>Computer 2 · ProPresenter only</h2>Monitors 2 and 3 →
+                  virtual monitor → splitter → Blackmagic HDMI 4. Audience →
+                  stage LED. Stage → booth TV. Test with a slide and advance
+                  once. {page(6)}
+                  <h2>Computer 1 · Monitor 1</h2>Blackmagic supplies video.
+                  Scarlett supplies sound for both OBS and Zoom. Check input
+                  lights during speech, then meter or microphone test and
+                  headphones. Leave gain, output and power settings in place.{" "}
+                  {page(4)}
                   <h2>Zoom sources</h2>Microphone (Scarlett 2i2 4th Gen) · LG
                   FHD (Intel(R) Display Audio) · Noise removal (default) ·
-                  Blackmagic Design camera. {page(5)}
+                  Blackmagic Design camera. {page(10)}
                 </article>
                 <p>
-                  Historical examples only. Dates, times, faders and illuminated
-                  buttons may vary. Select an image to enlarge.
+                  Revision 3 · Compare equipment by label. Indicator lights are
+                  examples only. Select an image to enlarge.
                 </p>
                 <div className="gallery">
                   {photos.map(([n, p, t]) => (
@@ -503,6 +451,12 @@ function App() {
             ) : (
               <div id="list">
                 {progress}
+                {data[key] && data[key].revision !== 3 && (
+                  <p className="warn">
+                    Revision 3 requires fresh checks. Your notes and logs have
+                    been retained.
+                  </p>
+                )}
                 {v === 1 && !!s && (
                   <article className="diagram">
                     <div>
@@ -530,7 +484,7 @@ function App() {
                         {g}
                         {g === "Closeout" ? " · Suggested shutdown" : ""}
                       </h2>
-                      {g === "Event" && event}
+                      {g === "YouTube verification" && event}
                       {g === "Closeout" && (
                         <button onClick={() => jump(8)}>
                           Equipment shutdown guide
@@ -538,15 +492,14 @@ function App() {
                       )}
                       {g === "Equipment startup" && (
                         <p className="warn">
-                          Update Restream first. Leave saved OBS settings
-                          unchanged. Preview confirms local picture only.
+                          YouTube only via OBS · 10:30 AM local. Use Computer 2
+                          for ProPresenter only.
                         </p>
                       )}
                       {g === "During service" && (
                         <p>
-                          Use headphones on a separate device with speaker
-                          muted. Check a single failed channel before
-                          interrupting others.
+                          Keep private notes and desktop windows off the
+                          outgoing feed.
                         </p>
                       )}
                       {items
@@ -562,9 +515,7 @@ function App() {
                               <label>
                                 <input
                                   type="checkbox"
-                                  disabled={
-                                    lock || (r.id === "find" && !a.path)
-                                  }
+                                  disabled={lock}
                                   checked={done(r.id)}
                                   onChange={() =>
                                     save({
@@ -582,7 +533,7 @@ function App() {
                                 />
                                 <span>
                                   {lock
-                                    ? "Hold · Complete setup, event and destination checks first. " +
+                                    ? "Hold · Complete setup and YouTube checks first. " +
                                       r.step
                                     : (r.id === "cue"
                                         ? "Ready for team cue · "
@@ -626,7 +577,7 @@ function App() {
               <a href={asset("/handbook.pdf")} target="_blank">
                 View handbook
               </a>
-              {page(v === 3 ? 12 : v === 2 ? 6 : next?.page || 12)}
+              {page(v === 3 ? 13 : v === 2 ? 2 : next?.page || 13)}
               <a href={asset("/handbook.pdf")} download="handbook.pdf">
                 Download PDF
               </a>
@@ -658,7 +609,7 @@ function App() {
                     " " +
                     date +
                     "? Notes and issues stay.",
-                ) && save({ checks: {}, path: "", special: "", test: false })
+                ) && save({ checks: {}, special: "" })
               }
             >
               Reset session
@@ -686,11 +637,11 @@ function App() {
             <h3>{f.name}</h3>
             <Diagnostic key={f.id} id={f.id} />
             {page(f.page)}
-            {["camera", "tv", "missing"].includes(f.id) && page(6)}
-            {f.id === "stream" && page(11)}
+            {["camera", "tv", "missing"].includes(f.id) && page(5)}
+            {f.id === "stream" && page(4)}
             <p>
               Suggested escalation · Record tests and ask the{" "}
-              {+f.page === 8 ? "sound" : "media"} lead for help.
+              {+f.page === 11 ? "sound" : "media"} lead for help.
             </p>
             <button onClick={() => document.querySelector("dialog")!.close()}>
               Resolved

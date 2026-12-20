@@ -56,6 +56,7 @@ const inventory = devices
     "Connected devices": routes(i)
       .map((r) => names(r[2]))
       .join("\n"),
+    revision: 3,
     Condition: "Unverified",
   }))
   .filter((x) => x.id !== "d20");
@@ -228,7 +229,23 @@ function Records({ section, save, jump, admin, help }: any) {
     [group, G] = use("All"),
     [open, O] = use(""),
     [limit, N] = use(16);
-  const all: any[] = data[section] ?? defaults[section],
+  const stored = data[section] ?? defaults[section];
+  const all: any[] =
+      section === "questions" && stored.some((x: any) => /^q\d+$/.test(x.id))
+        ? [...stored.filter((x: any) => !/^q\d+$/.test(x.id)), ...questions]
+        : section === "inventory"
+          ? stored.map((x: any) => {
+              const current = inventory.find((r) => r.id === x.id);
+              if (!current || x.revision === 3) return x;
+              return {
+                ...x,
+                revision: 3,
+                Photo: current.Photo,
+                "Connected devices": current["Connected devices"],
+                "Previous connections (archived)": x["Connected devices"] || "",
+              };
+            })
+          : stored,
     qa = section === "questions",
     maint = section === "maintenance",
     preset = section === "presets",
@@ -266,18 +283,18 @@ function Records({ section, save, jump, admin, help }: any) {
           : group === "Recent"
             ? recent
             : [
-                "q0",
-                "q6",
-                "q10",
-                "q11",
-                "q14",
-                "q22",
-                "q23",
-                "q24",
-                "q26",
-                "q29",
-                "q30",
-                "q31",
+                "rev3q0",
+                "rev3q6",
+                "rev3q10",
+                "rev3q11",
+                "rev3q14",
+                "rev3q22",
+                "rev3q23",
+                "rev3q24",
+                "rev3q26",
+                "rev3q29",
+                "rev3q30",
+                "rev3q31",
               ]
         ).includes(r.id)) &&
       q
@@ -357,10 +374,12 @@ function Records({ section, save, jump, admin, help }: any) {
           ))}
           <h2>Camera {cam} · FoMaKo</h2>
           <Photo n={11} />
-          Confirm target camera and preview with the lead. Use the joystick to
-          pan or tilt and T/W for framing. Recall only verified presets. Never
-          store over a shot during practice. Locations, numbers and switcher
-          inputs are unconfigured until confirmed.
+          Verify another shot is live. Select the camera on FoMaKo, make a small
+          adjustment, confirm the expected preview moves and let the shot
+          settle. Use the joystick to pan or tilt and T/W for framing. Recall
+          only verified presets. Never store over a shot during practice.
+          Locations, numbers and switcher inputs are unconfigured until
+          confirmed.
         </article>
       )}
       {maint && (
@@ -601,43 +620,43 @@ function Learn({ quiz, save, jump, select, help }: any) {
   const quizOnly: Record<number, any> = {
     0: {
       name: "Identify the station",
-      p: 106,
-      q: "Which station does this handbook photograph show?",
-      right: "Audio console",
-      b: "Power strips",
-      c: "Camera controller",
-      why: "Ask the sound operator to check this console.",
-      source: "Handbook 11",
+      p: 201,
+      q: "Which computer runs OBS or Zoom?",
+      right: "Computer 1 · HP tower",
+      b: "Computer 2",
+      c: "Both",
+      why: "Use the far-left monitor on Computer 1.",
+      source: "Handbook 3",
     },
     1: {
       name: "Identify the interface",
-      p: 76,
-      q: "Which device is pictured?",
+      p: 203,
+      q: "Which red device is below the splitter?",
       right: "Scarlett 2i2",
       b: "Switcher",
       c: "Camera controller",
-      why: "It supplies the Wednesday Zoom microphone.",
-      source: "Handbook 6",
+      why: "It supplies service sound for OBS and Zoom.",
+      source: "Handbook 4",
     },
     4: {
       name: "Camera controls",
-      p: 104,
-      q: "What is shown in this reference photo?",
-      right: "Camera controller",
-      b: "Audio mixer",
-      c: "Extension switches",
-      why: "The handbook separates the controller from the camera switcher.",
-      source: "Handbook 11",
+      p: 204,
+      q: "Which device selects the outgoing picture?",
+      right: "Blackmagic switcher",
+      b: "FoMaKo controller",
+      c: "Scarlett",
+      why: "FoMaKo moves cameras. Blackmagic selects the picture.",
+      source: "Handbook 5",
     },
     5: {
       name: "Signal routing",
-      p: 77,
+      p: 204,
       q: "Which switcher input receives the handheld shot?",
       right: "HDMI 5",
       b: "HDMI 1",
       c: "HDMI 8",
       why: "The receiver output enters HDMI 5. Verify motion before airing.",
-      source: "Handbook 6",
+      source: "Handbook 5",
     },
   };
   const l: (typeof lessons)[number] =

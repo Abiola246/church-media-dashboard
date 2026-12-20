@@ -31,7 +31,11 @@ Tests use installed Microsoft Edge. Set BROWSER=chrome for installed Chrome. The
 
 Replace public/handbook.pdf with the approved PDF. Review every page and replace corresponding numbered PNGs under public. Update photos, faults and pipe-separated checklist rows in data.ts. Tags 0, 1 and 2 mean Sunday, Wednesday and both. Keep IDs stable for unchanged steps. Review event conditions in main.tsx, equipment text and page links. Update the PDF size assertion in test.mjs. Rebuild and retest. Never publish session exports.
 
-## Version 2 operator guide
+## Revision 3 operator guide
+
+Sunday now uses OBS directly to YouTube only at 10:30 AM local time. For an incorrect or missing event, pause and ask the media lead. Wednesday uses Zoom. Computer 1 receives Blackmagic video and Scarlett sound for both services. Computer 2 runs ProPresenter only. The virtual monitor feeds the splitter and HDMI 4. The handheld receiver feeds HDMI 5.
+
+Previous service notes and issue logs remain available. Complete fresh checks for this revision. The active question bank replaces earlier built-in questions and keeps separately added questions. Old favorites and local edits to replaced built-in questions do not automatically transfer. Export a backup before editing. Photos 200–205 in public are the six illustrations from handbook pages 2–6.
 
 Select Tools to open the booth. Use the section selector above the photographs for the map, simulation, inventory, camera presets, training, quizzes, maintenance, shutdown, questions, history and backup. Home offers the same shortcuts. All operator records stay local. Nothing controls a device.
 
@@ -47,7 +51,7 @@ Select Tools to open the booth. Use the section selector above the photographs f
 
 ## Equipment sources
 
-Church procedures follow the 12-page parish handbook. The supplied Living Word Media Photos pages 1–13 provide actual booth views. Pages 14–17 are reference photographs credited in that PDF to FoMaKo, Store DJ, Moog Audio and Sweetwater respectively. The alternate FoMaKo model differs from the installed controller. Use photo 11 for placement. The Scarlett uses the installed photo. All images are bundled. Document links below are for maintainers only.
+Church procedures follow the 13-page Revision 3 parish handbook. The supplied Living Word Media Photos pages 1–13 provide actual booth views. Pages 14–17 are reference photographs credited in that PDF to FoMaKo, Store DJ, Moog Audio and Sweetwater respectively. The alternate FoMaKo model differs from the installed controller. Use photo 11 for placement. The Scarlett uses the installed photo. All images are bundled. Document links below are for maintainers only.
 
 - [Blackmagic Design ATEM Mini manual](https://documents.blackmagicdesign.com/UserManuals/ATEM_Mini_Manual.pdf) for source selection, audio and transitions.
 - [Behringer X32 user manual](https://cdn.mediavalet.com/aunsw/musictribe/KFu2mOVhXU-yuVe8pIt-3w/hTtb7XpHWEuDcO9d-7roZw/Original/8849399545886.pdf) for channel controls and Sends on Faders.
@@ -56,3 +60,5 @@ Church procedures follow the 12-page parish handbook. The supplied Living Word M
 - [FoMaKo controller reference](https://www.fomako.net/uploads/20230823/0d6ab4c5df1b736630837bdf4b35112d.pdf) for general PTZ concepts only. The installed model number is unconfirmed.
 
 Maintain photo references in public/booth1.jpg through public/booth17.jpg. Update library.ts and Booth.tsx together if camera angles change. Rerun npm run build and npm test to exercise both the legacy workflows and feature suite.
+
+

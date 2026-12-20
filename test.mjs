@@ -34,16 +34,11 @@ try {
   await click("Checklist");
   await p.getByLabel("Local date").fill("2026-12-20");
   await has("Sunday Service 12 20 2026");
-  await p.getByLabel("Test session").check();
-  await has("No public test output");
-  await p.getByLabel("Event path", { exact: true }).selectOption("existing");
-
-  await p.getByLabel("Event path", { exact: true }).selectOption("missing");
-  assert(await p.locator("#reuse").isVisible());
-  await p.getByLabel("Event path", { exact: true }).selectOption("correct");
-  assert(await p.locator("#details").isVisible());
-  assert.equal(await p.locator("#reuse").count(), 0);
-  await p.getByLabel("Event path", { exact: true }).selectOption("existing");
+  await has("YouTube only via OBS");
+  assert(!/Restream|Instagram|Facebook|EasyWorship/i.test(await lText()));
+  async function lText() {
+    return p.locator("body").innerText();
+  }
   await check("desk");
   await p.reload();
   await click("Checklist");
@@ -54,11 +49,7 @@ try {
     "screen",
     "slidesCheck",
     "sound",
-    "safe",
     "youtube",
-    "facebook",
-    "instagram",
-    "targets",
     "picture",
     "audio",
   ])
@@ -76,7 +67,7 @@ try {
   assert(await p.locator("#desk input").isChecked());
   await click("Low light");
   await click("Equipment");
-  assert.equal(await p.locator(".gallery img").count(), 15);
+  assert.equal(await p.locator(".gallery img").count(), 6);
   await p.locator(".gallery button").first().click();
   await p.locator("#photo img").evaluate((i) => i.decode());
   await click("Close image");
@@ -84,7 +75,10 @@ try {
   await click("Checklist");
   await click("Something Isn't Working");
   const symptoms = await p.locator("#help .wide").allTextContents();
-  assert.equal(symptoms.length, 18);
+  assert.equal(symptoms.length, 20);
+  assert(symptoms.some((t) => t.includes("HDMI 4")));
+  assert(symptoms.some((t) => t.includes("Echo")));
+  assert(symptoms.some((t) => t.includes("OBS meter")));
   for (const symptom of symptoms) {
     await click(symptom.trim());
     await has("Resolved");
@@ -146,10 +140,10 @@ try {
   assert(
     await p.evaluate(
       async () =>
-        (await (await fetch("/handbook.pdf")).blob()).size === 1609146,
+        (await (await fetch("/handbook.pdf")).blob()).size === 1460007,
     ),
   );
-  assert((await p.locator('a[href="/handbook.pdf#page=12"]').count()) > 0);
+  assert((await p.locator('a[href="/handbook.pdf#page=13"]').count()) > 0);
   console.log("Checks passed");
 } finally {
   await b?.close();
@@ -168,7 +162,7 @@ try {
       await Promise.all([...document.images].map((i) => i.decode()));
       return (
         (await (await fetch(document.querySelector("a[download]").href)).blob())
-          .size === 1609146
+          .size === 1460007
       );
     }),
   );

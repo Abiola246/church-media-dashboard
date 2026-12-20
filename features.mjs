@@ -41,8 +41,11 @@ try {
   await p.goto("http://127.0.0.1:47261");
   await has("Offline copy ready");
   await click("Checklist");
-  assert(await l("#desk input").isChecked());
+  assert(!(await l("#desk input").isChecked()));
   await has("Legacy title");
+  await click("Closeout");
+  assert.equal(await l("textarea").inputValue(), "old note");
+  await click("Checklist");
   await l("#apps input").check();
   await l("#apps small").last().waitFor();
   await p.context().setOffline(true);
@@ -241,4 +244,3 @@ try {
   await browser?.close();
   server.kill();
 }
-

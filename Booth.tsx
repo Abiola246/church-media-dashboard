@@ -132,42 +132,29 @@ export function Diagnostic({ id }: { id: string }) {
   const f = faults.find((x) => x.id === id)!;
   const [cause, question, p] = diagnostics[id].split("|");
   const yes: Record<string, string> = {
-    room: "Confirm the original listener can now hear. Avoid raising the main level further.",
     stream:
-      "Check the public feed on headphones. If it is silent, ask the sound lead to trace the next connection.",
-    send: "Ask a remote participant to confirm speech.",
-    receive: "Ask a second participant to speak to isolate the fault.",
-    tv: "If just the handheld shot is missing, check the receiver feed on HDMI 5.",
-    slides: "Confirm the result in person on both screens.",
-    camera: "Check the camera feed. If only handheld is missing check HDMI 5.",
-    black: f.next,
+      "Check the connection to Computer 1 and saved Scarlett source in OBS.",
     stopped:
-      "Check only the failed Restream entry. Protect working destinations.",
-    early: f.next,
-    feedback: "Retest at speaking volume before considering a level change.",
-    pc: "Coordinate a normal restart only if simpler checks fail.",
-    title: f.next,
-    text: "Retest the same slide before considering font sizes.",
-    offline: "Check that entry first.",
+      "Ask the lead for a replacement event. Repeat handbook pages 7 and 9.",
+    hdmi: "Verify the selected program source. Leave working room displays alone.",
+    feedback: "Retest at speaking volume.",
+    offline: "Confirm the intended event before choosing Go Live on YouTube.",
+    pc: "Coordinate a normal restart of only the affected computer.",
+    echo: "Have the lead check duplicate audio paths. Keep Scarlett as the source.",
   };
   const no: Record<string, string> = {
-    room: "Ask the sound operator to verify mixer main level and test one microphone from the seating area.",
-    black:
-      "Follow the dark camera TV checks first. Verify power, cables and matching TV input.",
-    title:
-      "Alert the lead before switching. Do not just rename an incorrect event.",
+    stream:
+      "Ask the sound operator to check mixer feed and cables into Scarlett.",
     early:
       "Keep unwanted media off air and wait for the lead. Do not delete the recording.",
-    pc: "Only if completely unresponsive, coordinate a forced shutdown. Unsaved work may be lost.",
-    receive: "Recheck LG output before asking another participant.",
-    late: "Write down the start and end before editing.",
-    hand: "Check camera power, TX output path, wireless link and RX connection first.",
-    missing: "Ask the booth lead to check the supply.",
-    stream: "Check MIC 1, MIC 2 and the red cable with the sound operator.",
-    camera: "Enable video, select Blackmagic Design and verify switcher power.",
-    send: "Join computer audio, unmute and retest with Scarlett selected.",
-    slides: "Correct the assignments with the presentation operator.",
-    tv: "Match the TV input to the connected cable and recheck power.",
+    stopped: "Try resuming the same event first.",
+    hdmi: "Recheck virtual monitor, splitter power and HDMI 4 cable.",
+    offline:
+      "Verify event and live status with the lead before restarting anything.",
+    receive: "Recheck LG speaker selection.",
+    pc: "Only if completely unresponsive hold power as a last resort. Unsaved work may be lost.",
+    echo: "Confirm one clear feed on headphones.",
+    hand: "Check camera, transmitter and receiver power, link and input 5 cable.",
   };
   return (
     <>

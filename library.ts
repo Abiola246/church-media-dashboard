@@ -8,13 +8,13 @@ Monitor 1|6|Left|Check the Computer 1 display. The smaller multiview is separate
 Computer 2 · Dell XPS|8|On desk|Use the right pair for ProPresenter only. Verify the actual screen output.|slides
 Monitor 2|6|Right pair|Presentation workstation display. Check with Monitor 3.|slides
 Monitor 3|6|Right pair|Presentation workstation display. Check with Monitor 2.|slides
-FoMaKo PTZ joystick controller|11|Center, below multiview|Controls cameras 1–3. Identify the selected camera before movement. Ask the lead for verified presets.|tv
+FoMaKo PTZ joystick controller|11|Center, below multiview|Controls cameras 1–3. Verify another shot is live before moving. Make a small adjustment and watch the expected preview settle. Ask the lead for verified presets.|tv
 Blackmagic Design ATEM Mini Extreme|12|Center, below multiview|Selects video for Computer 1. Preview input 5 before airing the handheld shot.|hand
 PTZ camera 1|0||Controlled from FoMaKo. Confirm location and switcher input with lead.|tv
 PTZ camera 2|0||Controlled from FoMaKo. Confirm location and switcher input with lead.|tv
 PTZ camera 3|0||Controlled from FoMaKo. Confirm location and switcher input with lead.|tv
-Focusrite Scarlett 2i2 4th Generation|9|Below splitter|Computer 1 audio interface. Select in Zoom, run the microphone test and leave knobs unchanged.|send
-HDMI splitter|9|Above Scarlett|Distributes slides. Check presentation output and the HDMI 4 route with the switcher operator.|slides
+Focusrite Scarlett 2i2 4th Generation|9|Below splitter|Service sound for OBS and Zoom. Check input lights, then OBS meter or Zoom mic test. Leave knobs unchanged.|stream
+HDMI splitter|9|Above Scarlett|Receives Computer 2 virtual monitor output. Check presentation output and the HDMI 4 route with the switcher operator.|hdmi
 Accsoon CineView HE transmitter|17|With handheld camera|Takes camera HDMI output. Check camera power and wireless link.|hand
 Accsoon CineView HE receiver|13|Booth|Receives handheld video. Verify HDMI output to input 5.|hand
 Handheld camera|0||Move slightly while the operator checks preview 5 for matching motion.|hand
@@ -22,8 +22,8 @@ Behringer X32 full-size digital mixer|10|Left|Mixes sound. Ask sound operator to
 LED display|1|Stage|Check Audience output with a familiar slide and confirm readability from the room.|slides
 Stage monitor · booth TV|0|Booth|Check ProPresenter Stage output at the booth TV.|slides
 Multiview|5|Above switcher|Distinguish this display from the three workstation monitors.|tv
-Extension strips|75||Check both switches before Wednesday Zoom. If dark, check supply with lead.|missing
-ProPresenter 7|83|Computer 2|Screens → Configure Screens. Confirm Audience and Stage in person.|slides
+Extension strips|0||Check both switches before Wednesday Zoom. If dark, check supply with lead.|missing
+ProPresenter|205|Computer 2|Screens → Configure Screens. Confirm Audience and Stage in person.|slides
 Security monitor|4|Beside mixer|Separate screen. No media control procedure documented. Ask the lead.|tv`
     .split("\n")
     .map((x) => {
@@ -36,13 +36,28 @@ export const paths: [string, string, number[]][] = [
     "Handheld · HDMI out → TX → wireless → RX → HDMI 5 → selected video",
     [14, 12, 13, 6, 0, 1],
   ],
-  ["Video", "Slides · splitter → HDMI 4 → selected video", [11, 6, 0, 1]],
+  [
+    "Video",
+    "Slides · splitter → HDMI 4 → selected video",
+    [2, 20, 11, 6, 0, 1],
+  ],
   ["Video", "Presentation displays · right pair", [2, 3]],
   ["Video", "Presentation displays · right pair", [2, 4]],
   ["Video", "Audience output", [20, 16]],
   ["Video", "Stage output", [20, 17]],
-  ["Audio", "Zoom microphone source", [10, 0]],
-  ["Audio", "Red cable · check both ends", [15, 6]],
+  [
+    "Audio",
+    "Mixer feed → Scarlett → Computer 1 · Sunday OBS / Wednesday Zoom",
+    [15, 10, 0],
+  ],
+  ...[7, 8, 9].map(
+    (n) =>
+      [
+        "Video",
+        "PTZ → Blackmagic · confirm input in preview",
+        [n, 6, 0, 1],
+      ] as [string, string, number[]],
+  ),
   ...[7, 8, 9].map(
     (n) =>
       ["Control", "PTZ control · protocol unknown", [5, n]] as [
@@ -70,43 +85,44 @@ export const diagnostics: Record<string, string> = {
   feedback:
     "Microphone picking up a speaker|Did moving and pointing the mic away stop the squeal?|10",
   stream:
-    "Console mic disabled, cable or mix level|Does the OBS meter respond to speech?|12",
+    "Scarlett input or saved source|Does Scarlett show input activity during speech?|203",
+  meter:
+    "Mute or streaming audio assignment|Is the test recording audible but YouTube silent?|203",
+  echo: "Playback or duplicate paths|Does echo continue on headphones?|203",
+  hdmi: "Virtual output, splitter or source selection|Does HDMI 4 preview update?|205",
   send: "Muted or incorrect Zoom input|Does the Zoom microphone test register speech?|9",
   receive:
     "Remote mute or wrong playback device|Does the LG speaker test play sound?|6",
-  missing: "Power or cable problem|Are both devices lit?|75",
+  missing: "Power or cable problem|Are both devices lit?|9",
   tv: "Power or input mismatch|Is the correct input displaying video?|5",
   black:
-    "Upstream video loss or stale OBS session|Does the camera display have a picture?|51",
+    "Upstream video loss or stale OBS session|Does the camera display have a picture?|7",
   camera:
     "Zoom video source or switcher power|Is Blackmagic selected and powered?|12",
   hand: "Camera power, wireless link or HDMI 5|Is the receiver linked with output at input 5?|13",
-  slides: "Reversed outputs|Are the LED and TV assignments correct?|83",
-  text: "Windows display grouping|Does Identify match 1, 2 and 4 grouped, 3?|6",
-  title: "Wrong event or metadata|Is the event itself correct?|65",
-  offline:
-    "Wrong event or destination state|Is only one destination affected?|64",
-  stopped:
-    "Single destination or whole feed interrupted|Is only one channel down?|64",
+  slides: "Reversed outputs|Are the LED and TV assignments correct?|205",
+  title: "Wrong event or metadata|Is the event itself correct?|6",
+  offline: "Event or live status|Is YouTube waiting for manual start?|7",
+  stopped: "OBS connection or scheduled event|Has the original event ended?|7",
   pc: "Unresponsive application or computer|Does the computer still respond?|7",
   early:
-    "Unwanted output at the beginning|Has the lead decided to restart the broadcast?|51",
-  late: "Unwanted recorded segment|Have both timestamps been recorded?|51",
+    "Unwanted output at the beginning|Has the lead decided to restart the broadcast?|7",
+  late: "Unwanted recorded segment|Have both timestamps been recorded?|7",
 };
 export const lessons =
   `Understanding the media booth|1|Where is audio mixed relative to the switcher?|Left|Right|Under Monitor 3|The X32 is left of the central switching station.|Photos 1
 Equipment identification|9|Which red unit is below the splitter?|Scarlett 2i2|ATEM|CineView|The interface supplies audio to Computer 1.|Photos 9
-Audio fundamentals|10|The room sounds fine but the stream is silent. What should you inspect?|MIC 1 and MIC 2 and the red cable|Slide font|PTZ speed|Room sound alone cannot verify the stream. Watch the OBS meter and listen remotely.|Handbook 8
-Camera operation|13|Where should the handheld receiver feed go?|HDMI 5|HDMI 4|LG speaker|Preview 5 and move the camera slightly before airing.|Handbook 6
+Audio fundamentals|203|The room sounds fine but the stream is silent. What should you inspect?|Scarlett power and input activity|Slide font|PTZ speed|Room sound alone cannot verify the stream. Watch the OBS meter and listen remotely.|Handbook 11
+Camera operation|13|Where should the handheld receiver feed go?|HDMI 5|HDMI 4|LG speaker|Preview 5 and move the camera slightly before airing.|Handbook 5
 FoMaKo controls|11|What can the installed joystick controller steer?|PTZ cameras 1–3|X32 faders|Zoom participants|Camera numbers do not establish switcher input numbers. Check selection before practice.|Photos 11
 Blackmagic switching|12|Which input carries slides?|HDMI 4|HDMI 5|Unverified PTZ input|Slides reach the ATEM from the HDMI splitter.|Photos 12
-OBS|97|Which microphone is saved for Sunday OBS?|Blackmagic Design|Scarlett 2i2|LG FHD|Leave the saved audio configuration unchanged. Scarlett is the Wednesday Zoom source.|Handbook 10
-ProPresenter|83|Where does Stage appear?|Booth TV|Stage LED|Zoom microphone|Audience goes to the LED. Check both physical displays.|Handbook 7
-Zoom|9|What is the Wednesday microphone?|Scarlett 2i2 4th Gen|LG FHD|Blackmagic Design|Use the microphone arrow and test it. Blackmagic is video.|Handbook 5
-Sunday operations|64|When can you act on the streaming instruction?|After destination checks and team cue|When preview moves|At sign-in|Read back title and date, verify picture and sound and wait for the cue.|Handbook 4
-Wednesday operations|6|Which screen runs Bible Study in Zoom?|Left screen|Right pair|Multiview|Computer 1 below the table handles Zoom. Keep the right pair for slides.|Handbook 5
-Emergency troubleshooting|51|One destination fails. What first?|Inspect that Restream entry|Restart everything|Delete recording|Protect working destinations. Ask the lead before interrupting a working broadcast.|Handbook 9
-Shutdown procedures|5|Another Zoom host will continue. What do you do?|Arrange handoff|End for everyone|Force shutdown|Confirm handoff before leaving and check your camera and microphone have stopped.|Handbook 12`
+OBS|203|Which source provides Sunday service audio?|Scarlett 2i2|Blackmagic Design|LG FHD|Scarlett supplies service sound to Computer 1 for both OBS and Zoom.|Handbook 4
+ProPresenter|205|Where does Stage appear?|Booth TV|Stage LED|Zoom microphone|Audience goes to the LED. Check both physical displays.|Handbook 6
+Zoom|9|What is the Wednesday microphone?|Scarlett 2i2 4th Gen|LG FHD|Blackmagic Design|Use the microphone arrow and test it. Blackmagic is video.|Handbook 10
+Sunday operations|7|When can you act on the streaming instruction?|After YouTube and source checks and team cue|When preview moves|At sign-in|Read back title and date, verify picture and sound and wait for the cue.|Handbook 9
+Wednesday operations|6|Which screen runs Bible Study in Zoom?|Left screen|Right pair|Multiview|Computer 1 below the table handles Zoom. Keep the right pair for slides.|Handbook 10
+Emergency troubleshooting|7|The YouTube stream stopped. What first?|Check OBS connection and scheduled event|Restart everything|Delete recording|Try to resume the same event. If ended, ask the lead for a replacement and repeat pages 7 and 9.|Handbook 12
+Shutdown procedures|5|Another Zoom host will continue. What do you do?|Arrange handoff|End for everyone|Force shutdown|Confirm handoff before leaving and check your camera and microphone have stopped.|Handbook 13`
     .split("\n")
     .map((x) => {
       let [name, p, q, right, b, c, why, source] = x.split("|");
@@ -117,8 +133,6 @@ export const controls =
 5|Zoom rocker|Use T for tighter framing or W for a wider field. Release when framed. Avoid overshooting. Check camera selection if nothing moves.|10,61|27,69
 5|Camera selection|Select a camera before movement. Confirm its response in preview. A camera key is not an ATEM input number.|26,49|41,55
 5|Preset call|Recalls a stored framing. Confirm the camera and number with the lead. CALL and storing a preset are different. Never overwrite a shot during practice.|33,54|41,66
-6|MIC 1 ON|Enables the first mic input in the audio mix. Check the ON indicator if the room works but the stream is silent. Coordinate changes with the sound operator.|6.5,38.5|16,41
-6|MIC 2 ON|Enables the second mic input. Check both MIC indicators and red cable before considering OBS changes. Avoid muting a working source.|15,38.5|22,41
 6|Input 4|Slides. Select the numbered source only when cued. Depending on mode it can change program immediately. Check the splitter if absent.|30,63|36.5,67
 6|Input 5|Handheld. Verify the RX and preview before selection. A selected source may go straight to air. Check motion first.|38,63|43,66
 6|CUT|Makes an immediate transition in preview/program operation. Confirm preview before pressing. Avoid an unintended live cut.|77,63|77,65
@@ -170,7 +184,7 @@ function add(
   level = "Beginner",
 ) {
   questions.push({
-    id: "q" + questions.length,
+    id: "rev3q" + questions.length,
     Category: category,
     Question: q,
     Answer: answer,
@@ -204,25 +218,25 @@ faults.forEach((f) => {
   );
 });
 const prompts =
-  "Which workstation should I use on Sunday?|In what order do I open Sunday applications?|How do I check the picture and screens?|How can I test room and stream audio together?|Why check the YouTube schedule first?|How do I reach the church channel?|When should I reuse a previous service?|Which audience and chat defaults should I review?|What visibility and time should I use?|How do I avoid publicly broadcasting a test?|How do I connect the right YouTube event?|How do I match Facebook metadata?|How do I update Instagram?|Why read back the title and check enabled destinations?|What picture should I see before the cue?|What audio indication should I see?|When should the operator start the broadcast?|How do I verify YouTube independently?|How do I verify Facebook independently?|How do I verify Instagram independently?|What needs power before Wednesday Zoom?|Where should Wednesday slides run?|How do I start Bible Study?|Which microphone mode is correct?|Which Zoom speaker should I test?|How do I select the Zoom camera?|Why ask a remote participant to listen?|How do I check return audio?|When may I begin closing?|How do I end the Sunday broadcast?|How do I verify a replay?|How do I close Wednesday as host?|What should the next volunteer know?".split(
+  "What needs power on Sunday?|Where do I load Sunday slides?|How do I test the virtual monitor?|Where does OBS run?|How do I frame a camera safely?|How do I check Scarlett audio?|Which YouTube event should I select?|What do I recheck before the cue?|When may I start OBS output?|What if YouTube waits for manual start?|How do I verify the public broadcast?|When should I check transitions?|What needs power on Wednesday?|Where do Bible Study slides run?|How do I test Wednesday slides?|How do I start Bible Study?|Which Zoom audio input do I select?|Which speaker and noise mode do I use?|How do I test playback?|Which Zoom camera do I use?|When should I unmute?|How do I verify return audio?|How do I show slides in Zoom?|When should I close?|How do I stop YouTube output?|What should I check in the replay?|When do I clear Sunday slides?|What if another Zoom host continues?|How do I confirm the booth stopped transmitting?|What belongs in the handoff?".split(
     "|",
   );
-rows
-  .filter((r) => r.id !== "slidesCheck")
-  .forEach((r, i) => {
-    if (prompts[i])
-      add(
-        [1, 5, 6, 7, 8, 10, 11, 12, 23, 24, 25].includes(i)
-          ? "Software"
-          : "Service procedures",
-        prompts[i],
-        r.step + "\n" + r.result,
-        ({ 2: 51, 3: 58, 4: 64, 5: 6, 6: 75, 12: 5 } as any)[r.page],
-        "Handbook " + r.page,
-        1,
-        i > 4 && i < 17 ? "Intermediate" : "Beginner",
-      );
-  });
+rows.forEach((r, i) => {
+  if (prompts[i])
+    add(
+      [1, 5, 6, 7, 8, 10, 11, 12, 23, 24, 25].includes(i)
+        ? "Software"
+        : "Service procedures",
+      prompts[i],
+      r.step + "\n" + r.result,
+      ({ 4: 203, 5: 204, 6: 205, 7: 200, 8: 6, 9: 7, 10: 9, 13: 5 } as any)[
+        r.page
+      ],
+      "Handbook " + r.page,
+      1,
+      i > 4 && i < 17 ? "Intermediate" : "Beginner",
+    );
+});
 controls.forEach((c) =>
   add(
     "Equipment",
@@ -267,13 +281,13 @@ for (const [q, a] of [
     "What does " + q + " mean?",
     a,
     5,
-    "General knowledge · equipment guides and handbook 2, 6, 8",
+    "General knowledge · equipment guides and handbook 2, 5, 11",
     5,
   );
 for (const [q, a] of [
   [
     "How often should cables be checked?",
-    "Agree an interval with the lead. For missing audio inspect both ends of the red cable.",
+    "Agree an interval with the lead. For missing audio check the mixer feed to Scarlett with the sound operator.",
   ],
   [
     "Who decides charging requirements?",
@@ -297,7 +311,7 @@ for (const [q, a] of [
     q,
     a,
     10,
-    "Suggested practice · handbook 8, 10–12",
+    "Suggested practice · handbook 9–13",
     7,
     "Intermediate",
   );
