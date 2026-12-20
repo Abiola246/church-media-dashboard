@@ -1,0 +1,7 @@
+﻿node_modules/
+dist/
+/*.png
+*.zip
+*.pdf
+!public/handbook.pdf
+/Media-Booth.html
