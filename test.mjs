@@ -36,7 +36,14 @@ try {
   await has("Sunday Service 12 20 2026");
   await p.getByLabel("Test session").check();
   await has("No public test output");
-  await p.getByLabel("Event path").selectOption("existing");
+  await p.getByLabel("Event path", { exact: true }).selectOption("existing");
+
+  await p.getByLabel("Event path", { exact: true }).selectOption("missing");
+  assert(await p.locator("#reuse").isVisible());
+  await p.getByLabel("Event path", { exact: true }).selectOption("correct");
+  assert(await p.locator("#details").isVisible());
+  assert.equal(await p.locator("#reuse").count(), 0);
+  await p.getByLabel("Event path", { exact: true }).selectOption("existing");
   await check("desk");
   await p.reload();
   await click("Checklist");
@@ -61,7 +68,28 @@ try {
   await check("power");
   await p.getByLabel("Selected service").selectOption("0");
   assert(await p.locator("#desk input").isChecked());
+
+  await p.getByLabel("Local date").fill("2026-12-27");
+  assert(!(await p.locator("#desk input").isChecked()));
+  await p.getByLabel("Local date").fill("2026-12-20");
+  assert(await p.locator("#desk input").isChecked());
+  await click("Low light");
+  await click("Equipment");
+  assert.equal(await p.locator(".gallery img").count(), 15);
+  await p.locator(".gallery button").first().click();
+  await p.locator("#photo img").evaluate((i) => i.decode());
+  await click("Close image");
+  await click("Light");
+  await click("Checklist");
   await click("Emergency help");
+  const symptoms = await p.locator("#help .wide").allTextContents();
+  assert.equal(symptoms.length, 18);
+  for (const symptom of symptoms) {
+    await click(symptom.trim());
+    await has("Resolved");
+    await click("Back");
+  }
+
   for (const t of ["HDMI 5", "no sound", "black screen"]) {
     await p.locator("#help input").fill(t);
     await p.locator("#help .wide").first().click();
@@ -99,7 +127,21 @@ try {
   await click("Checklist");
   await has("Offline copy ready");
   await click("Closeout");
+
   await has("sample");
+  await p.locator(".mobileBrand img").evaluate((i) => i.decode());
+  await click("Edit");
+  await p.locator("form input").nth(1).fill("Updated symptom");
+  await click("Save changes");
+  await has("Updated symptom");
+  for (const yes of [false, true]) {
+    p.once("dialog", (d) => (yes ? d.accept() : d.dismiss()));
+    await click("Delete");
+    assert.equal(
+      await p.getByText("Updated symptom", { exact: false }).count(),
+      yes ? 0 : 1,
+    );
+  }
   assert(
     await p.evaluate(
       async () =>

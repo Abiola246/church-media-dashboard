@@ -1,4 +1,4 @@
-﻿import { createServer } from "node:http";
+import { createServer } from "node:http";
 import { readFile } from "node:fs";
 import { execFile } from "node:child_process";
 const url = "http://127.0.0.1:47261/";
@@ -9,6 +9,7 @@ createServer((req, res) => {
     html: "text/html",
     css: "text/css",
     png: "image/png",
+    jpg: "image/jpeg",
     pdf: "application/pdf",
     webmanifest: "application/manifest+json",
   }[name.split(".").pop()];

@@ -9,7 +9,6 @@ import {
   Moon,
   BookOpen,
   Sun,
-  Church,
   ArrowRight,
 } from "lucide-react";
 import { services, rows, photos, faults } from "./data";
@@ -106,7 +105,11 @@ function App() {
   const items = rows.filter(
     (r) =>
       (r.tag === s || r.tag === 2) &&
-      (r.page !== "3" || (r.id === "safe" ? a.test : a.path === "missing")),
+      (r.page !== "3" ||
+        (r.id === "safe"
+          ? a.test
+          : a.path === "missing" ||
+            (a.path === "correct" && r.id !== "reuse"))),
   );
   const done = (id: string) => !!c[id] && (id !== "find" || !!a.path),
     next = items.find((r) => !done(r.id)),
@@ -188,7 +191,8 @@ function App() {
           Choose event path
         </option>
         <option value="existing">Existing · verified correct</option>
-        <option value="missing">Missing or needs correction</option>
+        <option value="missing">Missing · new event</option>
+        <option value="correct">Existing · needs correction</option>
       </select>
     </article>
   );
@@ -270,7 +274,12 @@ function App() {
     <div className={dark ? "dark" : ""}>
       <nav>
         <h2>
-          <Church /> Living Word Parish
+          <img
+            className="brand"
+            src={asset("/logo.jpg")}
+            alt="Living Word Mesquite"
+          />
+          Living Word Parish
         </h2>
         <small>MEDIA BOOTH</small>
         {[House, ListChecks, Monitor, NotebookPen].map((Icon, i) => (
@@ -295,7 +304,10 @@ function App() {
       </nav>
       <main>
         <header>
-          <b>Media Booth</b>
+          <b className="mobileBrand">
+            <img src={asset("/logo.jpg")} alt="Living Word Mesquite" />
+            Media Booth
+          </b>
           <button className="alert" onClick={() => help()}>
             <LifeBuoy /> Emergency help
           </button>
@@ -371,13 +383,31 @@ function App() {
             ) : v === 2 ? (
               <>
                 <article>
-                  <h2>Camera signal</h2>Camera HDMI out → Accsoon TX with camera
-                  → wireless → RX in booth → Blackmagic HDMI input 5. Check
-                  power and link. Preview input 5 with switcher operator before
-                  airing. Move camera to verify motion. {page(6)}
+                  <h2>Camera signal</h2>
+                  <div className="route">
+                    {[
+                      "Camera HDMI out",
+                      "Accsoon TX · with camera",
+                      "Wireless",
+                      "RX · in booth",
+                      "Blackmagic HDMI input 5",
+                    ].map((x) => (
+                      <span key={x}>{x}</span>
+                    ))}
+                  </div>
+                  Check power and link. Preview input 5 with switcher operator
+                  before airing. Move camera to verify motion. {page(6)}
                   <h2>ProPresenter 7</h2>Screens → Configure Screens. Audience →
                   stage LED. Stage → booth TV. Sunday Windows Identify order{" "}
-                  <b>1, 2|4, 3</b> (2 and 4 grouped). {page(7)}
+                  <div className="diagram displays">
+                    <div>1</div>
+                    <div>2 | 4</div>
+                    <div>3</div>
+                  </div>
+                  Displays 2 and 4 are grouped. Show a familiar slide. Confirm
+                  readability from the room and stage view at the booth. If
+                  reversed, correct with the presentation operator and retest.{" "}
+                  {page(7)}
                   <h2>Saved OBS · comparison only</h2>48 kHz stereo. Both
                   Desktop Audio fields and monitoring use Realtek HD Audio (Main
                   Speaker). Mic/Auxiliary uses Microphone (Blackmagic Design).
@@ -385,6 +415,14 @@ function App() {
                   Type Device Default, FPS matches output, Video Format Any,
                   Color Space and Range Default, Buffering Auto-Detect. Show
                   differences to lead before changes. {page(10)}
+                  <h2>Sunday sound path</h2>Check both ends of the red cable
+                  between the audio mixer and camera console. Confirm MIC 1 and
+                  MIC 2 are on. Windows output example · Realtek HD Audio (Main
+                  Speaker). {page(11)}
+                  <h2>Wednesday power</h2>Before Zoom, check both illuminated
+                  switches and the Scarlett and Blackmagic power lights. If
+                  dark, check the connected supply with the booth lead. Leave
+                  controls unchanged. {page(6)}
                   <h2>Zoom sources</h2>Microphone (Scarlett 2i2 4th Gen) · LG
                   FHD (Intel(R) Display Audio) · Noise removal (default) ·
                   Blackmagic Design camera. {page(5)}
@@ -418,14 +456,16 @@ function App() {
                 {v === 1 && !!s && (
                   <article className="diagram">
                     <div>
-                      Left screen
+                      <Monitor /> Left screen
                       <br />
                       Lower PC
                       <br />
                       Zoom only
                     </div>
                     <div>
-                      Right pair ▣ ▣<br />
+                      <Monitor />
+                      <Monitor /> Right pair
+                      <br />
                       Upper PC
                       <br />
                       ProPresenter only
@@ -589,8 +629,10 @@ function App() {
               <li>Verify · {f.verify}</li>
             </ol>
             {page(f.page)}
+            {["camera", "tv", "missing"].includes(f.id) && page(6)}
+            {f.id === "stream" && page(11)}
             <p>
-              Still stuck? Record tests and ask the{" "}
+              Suggested escalation · Record tests and ask the{" "}
               {+f.page === 8 ? "sound" : "media"} lead for help.
             </p>
             <button onClick={() => document.querySelector("dialog")!.close()}>

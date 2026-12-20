@@ -4,7 +4,7 @@ export const rows =
 0|Setup|2|apps|Open ProPresenter 7 → OBS Studio → EasyWorship 7.|All three open in order
 0|Setup|2|screen|Check movement in OBS, the correct slide on the stage LED and stage view on the booth TV.|Local picture only|black
 0|Setup|2|sound|Have someone speak into a service microphone.|Room sound and OBS meter movement|no sound
-0|Event|2|find|Check today’s YouTube schedule for name, date and time. Avoid duplicate links.|Choose the path below
+0|Event|2|find|Check today’s YouTube schedule for name, date and time. Avoid duplicate links.|Confirm the event path above
 0|Event|3|channel|Chrome → YouTube → Living Word profile → YouTube Studio → Create → Go Live → Schedule Stream. Review any existing listing first.|Church channel confirmed
 0|Event|3|reuse|For a new event select a previous service of the same type → Reuse Settings. Create New only for a different setup.|Matching setup
 0|Event|3|details|Update the title. Keep the usual name and description except for special occasions. Compare the regular example and confirm audience suitability.|“No, it’s not made for kids”, no 18+ restriction, live chat and replay on, Anyone allowed, slow mode off
@@ -44,11 +44,11 @@ feedback|8|Feedback · sharp squeal|Move microphone away from speaker and point 
 stream|8|No sound on stream · room works|Check MIC 1 and MIC 2 ON at camera console. Check both ends of red cable to mixer and main volume.|Have someone speak and watch OBS meter. Leave saved audio settings unchanged.|Listen to public feed with headphones.
 send|8|Zoom no sound from room|Left PC → join computer audio and unmute. Select Scarlett 2i2 4th Gen and Noise removal (default).|Run microphone test.|Ask remote participant to confirm.
 receive|8|Zoom no sound in booth|Ask remote speaker to unmute. Select LG FHD (Intel(R) Display Audio).|Run speaker test. If successful ask a second participant to speak.|Confirm return speech.
-missing|5|Zoom device missing|Check both power switches, indicators and cables. Leave controls alone.|Reopen device menu.|Confirm device appears and retest.
+missing|5|Zoom device missing|Check both power switches, Scarlett and Blackmagic indicators and cables. If dark, check supply with the booth lead. Leave controls alone.|Reopen device menu.|Confirm device appears and retest.
 tv|9|Black screen · camera TV|Turn TV and camera on. Check power and video plugs at both ends.|Match TV input to cable. For handheld only see HDMI 5.|Confirm moving picture.
 black|9|Black screen in OBS|Check camera display first. If working, suspect an old session.|Before service reopen OBS without resetting settings. During broadcast coordinate interruption with lead first.|Verify preview, event and audio after reopening.
 camera|9|Zoom black screen|Far left PC → enable video → Blackmagic Design.|Check switcher power and camera feed. For handheld only check receiver on HDMI 5.|Confirm motion remotely.
-hand|6|Missing handheld shot · HDMI 5|Camera HDMI out → Accsoon TX with camera → wireless → RX in booth → Blackmagic HDMI input 5. Check camera power and link before considering computer restart.|Ask switcher operator to preview input 5 before airing.|Move camera slightly and verify preview follows.
+hand|6|Missing handheld shot · HDMI 5|Camera HDMI out → Accsoon TX with camera → wireless → RX in booth → Blackmagic HDMI input 5. Check camera power and wireless link. If other shots work, check the handheld path before any computer restart.|Ask switcher operator to preview input 5 before airing.|Move camera slightly and verify preview follows.
 slides|7|Reversed presentation screens|ProPresenter 7 → Screens → Configure Screens. Audience → stage LED. Stage → booth TV.|Correct with presentation operator. Show familiar slide.|Ask room to confirm readable LED and check booth stage view.
 text|7|Oversized EasyWorship text|Sunday Windows Display settings → Identify.|Have lead restore order 1, 2∣4, 3 if different.|Recheck same slide before changing fonts.
 title|9|Wrong title or event|Verify actual event. If wrong event is live alert lead before switching.|For title error rename via OBS Restream or YouTube Studio. Match Facebook and Instagram.|Verify public titles.
